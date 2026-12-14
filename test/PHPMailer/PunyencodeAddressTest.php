@@ -8,7 +8,7 @@
  * @author    Andy Prevost
  * @copyright 2012 - 2020 Marcus Bointon
  * @copyright 2004 - 2009 Andy Prevost
- * @license   http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
+ * @license   https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU Lesser General Public License
  */
 
 namespace PHPMailer\Test\PHPMailer;
@@ -23,7 +23,6 @@ use PHPMailer\Test\TestCase;
  */
 final class PunyencodeAddressTest extends TestCase
 {
-
     /**
      * Test IDN to ASCII form/punycode conversion for an email address.
      *
@@ -34,7 +33,7 @@ final class PunyencodeAddressTest extends TestCase
      *
      * @param string $input    Input text string.
      * @param string $charset  The character set.
-     * @param string $expected Expected funtion output.
+     * @param string $expected Expected function output.
      */
     public function testPunyencodeAddressConversion($input, $charset, $expected)
     {
@@ -52,7 +51,7 @@ final class PunyencodeAddressTest extends TestCase
      *
      * @return array
      */
-    public function dataPunyencodeAddressConversion()
+    public static function dataPunyencodeAddressConversion()
     {
         return [
             // This source file is in UTF-8, so characters here are in native charset.
@@ -72,6 +71,26 @@ final class PunyencodeAddressTest extends TestCase
                 'charset'  => PHPMailer::CHARSET_UTF8,
                 'expected' => 'fran&ccedil;ois@xn--franois-xxa.ch',
             ],
+            'IDN conversion flags' => [
+                'input'    => 'test@fußball.test',
+                'charset'  => PHPMailer::CHARSET_UTF8,
+                'expected' => 'test@xn--fuball-cta.test',
+            ],
+            'UTF8 input, ISO88591 charset' => [
+                'input'    => 'test@françois.ch',
+                'charset'  => PHPMailer::CHARSET_ISO88591,
+                'expected' => 'test@xn--franois-xxa.ch',
+            ],
+            'UTF8 input, ISO88591 charset, letters only' => [
+                'input'    => 'test@marquí.example',
+                'charset'  => PHPMailer::CHARSET_ISO88591,
+                'expected' => 'test@xn--marqu-3sa.example',
+            ],
+            'UTF8 soft hyphen, ISO88591 charset' => [
+                'input'    => 'test@corp' . chr(0xC2) . chr(0xAD) . '.example',
+                'charset'  => PHPMailer::CHARSET_ISO88591,
+                'expected' => 'test@corp.example',
+            ],
         ];
     }
 
@@ -83,7 +102,7 @@ final class PunyencodeAddressTest extends TestCase
      *
      * @param string $input    Input text string.
      * @param string $charset  The character set.
-     * @param string $expected Expected funtion output.
+     * @param string $expected Expected function output.
      */
     public function testPunyencodeAddressNoConversion($input, $charset, $expected)
     {
@@ -104,7 +123,7 @@ final class PunyencodeAddressTest extends TestCase
      *
      * @return array
      */
-    public function dataPunyencodeAddressNoConversion()
+    public static function dataPunyencodeAddressNoConversion()
     {
         return [
             'ASCII' => [

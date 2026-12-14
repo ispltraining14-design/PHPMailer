@@ -8,7 +8,7 @@
  * @author    Andy Prevost
  * @copyright 2012 - 2020 Marcus Bointon
  * @copyright 2004 - 2009 Andy Prevost
- * @license   http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
+ * @license   https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU Lesser General Public License
  */
 
 namespace PHPMailer\Test\PHPMailer;
@@ -23,14 +23,13 @@ use PHPMailer\Test\TestCase;
  */
 final class WrapTextTest extends TestCase
 {
-
     /**
      * Test wrapping text.
      *
      * @dataProvider dataWrapText
      *
      * @param string $message  Input text string.
-     * @param string $expected Expected funtion output.
+     * @param string $expected Expected function output.
      * @param bool   $qp_mode  Optional. Whether to run in Quoted-Printable mode. Defaults to `false`.
      * @param int    $length   Optional. Length to wrap at. Defaults to `50`.
      */
@@ -40,11 +39,43 @@ final class WrapTextTest extends TestCase
     }
 
     /**
+     * A run of UTF-8 continuation bytes as long as the line has no character boundary to break at.
+     * Wrapping it must end, and must not lose anything.
+     *
+     * @dataProvider dataLineLengths
+     *
+     * @param int $length Length to wrap at.
+     */
+    public function testWrapTextWithoutCharacterBoundary($length)
+    {
+        $this->Mail->CharSet = PHPMailer::CHARSET_UTF8;
+        $message = '=C3' . str_repeat('=80', 60);
+
+        $wrapped = $this->Mail->wrapText($message, $length, true);
+
+        self::assertSame($message, str_replace(['=' . PHPMailer::getLE(), PHPMailer::getLE()], '', $wrapped));
+    }
+
+    /**
      * Data provider.
      *
      * @return array
      */
-    public function dataWrapText()
+    public static function dataLineLengths()
+    {
+        return [
+            'multiple of an encoded byte' => [75],
+            'another multiple' => [78],
+            'not a multiple' => [76],
+        ];
+    }
+
+    /**
+     * Data provider.
+     *
+     * @return array
+     */
+    public static function dataWrapText()
     {
         return [
             'empty string' => [

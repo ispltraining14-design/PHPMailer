@@ -7,15 +7,17 @@ This folder contains a collection of examples of using [PHPMailer](https://githu
 
 When working on email sending code you'll find yourself worrying about what might happen if all these test emails got sent to your mailing list. The solution is to use a fake mail server, one that acts just like the real thing, but just doesn't actually send anything out. Some offer web interfaces, feedback, logging, the ability to return specific error codes, all things that are useful for testing error handling, authentication etc. Here's a selection of mail testing tools you might like to try:
 
+*   [BadSMTP](https://badsmtp.com), by the same author as PHPMailer, a Go-based fake mail server for testing SMTP clients, with pluggable extensions, dynamic behaviour, and config-free error generation. This is used in the GitHub Actions configuration to run PHPMailer's unit tests.
 *   [FakeEmail](https://github.com/tomwardill/FakeEmail), a Python-based fake mail server with a web interface.
-*   [smtp-sink](http://www.postfix.org/smtp-sink.1.html), part of the Postfix mail server, so you may have this installed already. This is used in the Travis-CI configuration to run PHPMailer's unit tests.
+*   [smtp-sink](https://www.postfix.org/smtp-sink.1.html), part of the Postfix mail server, so you may have this installed already.
 *   [smtp4dev](https://github.com/rnwood/smtp4dev), a dummy SMTP server for Windows and Linux.
 *   [fakesendmail.sh](https://github.com/PHPMailer/PHPMailer/blob/master/test/fakesendmail.sh), part of PHPMailer's test setup, this is a shell script that emulates sendmail for testing 'mail' or 'sendmail' methods in PHPMailer.
 *   [HELO](https://usehelo.com), a very nice (commercial) mail server desktop app from BeyondCode, and [how to set it up for local testing](https://usehelo.com/blog/how-to-use-helo-with-phps-mail-function).
-*   [msglint](http://tools.ietf.org/tools/msglint/), not a mail server, the IETF's MIME structure analyser checks the formatting of your messages.
+*   [msglint](https://www.splitbrain.org/_static/msglint/), not a mail server, the IETF's MIME structure analyser checks the formatting of your messages.
 *   [MailHog](https://github.com/les-enovateurs/mailhog-examples), a Go-based email testing tool for developers with a web interface. You can use it with Docker and GitHub Actions to test your mails. The repository also contains a small part of PHPMailer's setup.
+*   [aboutmy.email](https://aboutmy.email), a service for evaluating your email config – SPF, DKIM, DMARC, and compliance with list-unsubscribe, TLS, and many other settings.
 
-Most of these examples use the `example.com` and `example.net` domains. These domains are reserved by IANA for illustrative purposes, as documented in [RFC 2606](http://tools.ietf.org/html/rfc2606). Don't use made-up domains like 'mydomain.com' or 'somedomain.com' in examples as someone, somewhere, probably owns them!
+Most of these examples use the `example.com` and `example.net` domains. These domains are reserved by IANA for illustrative purposes, as documented in [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606). Don't use made-up domains like 'mydomain.com' or 'somedomain.com' in examples as someone, somewhere, probably owns them!
 
 ## Security note
 Before running these examples in a web server, you'll need to rename them with '.php' extensions. They are supplied as '.phps' files which will usually be displayed with syntax highlighting by PHP instead of running them. This prevents potential security issues with running potential spam-gateway code if you happen to deploy these code examples on a live site - _please don't do that!_
@@ -60,7 +62,7 @@ A simple example using sendmail. Sendmail is a program (usually found on Linux/B
 
 ## [gmail.phps](gmail.phps)
 
-Submitting email via Google's Gmail service is a popular use of PHPMailer. It's much the same as normal SMTP sending, just with some specific settings, namely using TLS encryption, authentication is enabled, and it connects to the SMTP submission port 587 on the smtp.gmail.com host. This example does all that.
+Submitting email via Google's Gmail service is a popular use of PHPMailer. It's much the same as normal SMTP sending, just with some specific settings, namely using implicit TLS (SMTPS), authentication is enabled, and it connects to port 465 on the smtp.gmail.com host (Gmail also accepts STARTTLS on the submission port 587). This example does all that.
 
 ## [gmail_xoauth.phps](gmail_xoauth.phps)
 
@@ -73,6 +75,10 @@ Back in the stone age, before effective SMTP authentication mechanisms were avai
 ## [mailing_list.phps](mailing_list.phps)
 
 This is a somewhat naïve, but reasonably efficient example of sending similar emails to a list of different addresses. It sets up a PHPMailer instance using SMTP, then connects to a MySQL database to retrieve a list of recipients. The code loops over this list, sending email to each person using their info and marks them as sent in the database. It makes use of SMTP keepalive which saves reconnecting and re-authenticating between each message.
+
+## [calendar_invite.phps](calendar_invite.phps)
+
+Sending a meeting invitation with RSVP buttons, using [spatie/icalendar-generator](https://packagist.org/packages/spatie/icalendar-generator) to generate the calendar data.
 
 ## [ssl_options.phps](ssl_options.phps)
 
@@ -87,6 +93,10 @@ An example of how to sign messages using [S/MIME](https://en.wikipedia.org/wiki/
 ## [smtp_check.phps](smtp_check.phps)
 
 This is an example showing how to use the SMTP class by itself (without PHPMailer) to check an SMTP connection.
+
+## [parse_addresses.phps](parse_addresses.phps)
+
+A replacement for the deprecated `parseAddresses()` method, using [zbateson/mail-mime-parser](https://github.com/zbateson/mail-mime-parser).
 
 ## [smtp_low_memory.phps](smtp_low_memory.phps)
 

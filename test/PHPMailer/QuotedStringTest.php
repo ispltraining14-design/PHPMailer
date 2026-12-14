@@ -8,7 +8,7 @@
  * @author    Andy Prevost
  * @copyright 2012 - 2020 Marcus Bointon
  * @copyright 2004 - 2009 Andy Prevost
- * @license   http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
+ * @license   https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU Lesser General Public License
  */
 
 namespace PHPMailer\Test\PHPMailer;
@@ -23,14 +23,13 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
  */
 final class QuotedStringTest extends TestCase
 {
-
     /**
      * Test quoting of a string depending on the content of the string.
      *
      * @dataProvider dataQuotedString
      *
      * @param string $input     Input text string.
-     * @param string $expected  Expected funtion output.
+     * @param string $expected  Expected function output.
      */
     public function testQuotedString($input, $expected)
     {
@@ -43,7 +42,7 @@ final class QuotedStringTest extends TestCase
      *
      * @return array
      */
-    public function dataQuotedString()
+    public static function dataQuotedString()
     {
         return [
             'No special chars' => [
@@ -55,8 +54,8 @@ final class QuotedStringTest extends TestCase
                 'expected' => '"phpmailer_mini\".png"',
             ],
             'Text containing pre-escaped double quote char' => [
-                'input'    => 'phpmailer_mini\".png',
-                'expected' => '"phpmailer_mini\\\".png"',
+                'input'    => 'phpmailer_mini\\".png',
+                'expected' => '"phpmailer_mini\\\\\".png"',
             ],
             'Text containing spaces' => [
                 'input'    => 'PHPMailer card logo.png',
@@ -65,6 +64,18 @@ final class QuotedStringTest extends TestCase
             'Text containing variety of "special" chars' => [
                 'input'    => 'php@ma;ler=m:ni,p<g>?q=[foo]',
                 'expected' => '"php@ma;ler=m:ni,p<g>?q=[foo]"',
+            ],
+            'Text containing only a backslash as special char' => [
+                'input'    => 'phpmailer_mini\.png',
+                'expected' => '"phpmailer_mini\\\\.png"',
+            ],
+            'Text ending in a backslash escapes the closing quote' => [
+                'input'    => 'phpmailer.png\\',
+                'expected' => '"phpmailer.png\\\\"',
+            ],
+            'Injection attempt via escaped quote and second parameter' => [
+                'input'    => 'a\\"; filename=evil.exe',
+                'expected' => '"a\\\\\\"; filename=evil.exe"',
             ],
         ];
     }

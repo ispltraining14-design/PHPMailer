@@ -8,11 +8,12 @@
  * @author    Andy Prevost
  * @copyright 2012 - 2020 Marcus Bointon
  * @copyright 2004 - 2009 Andy Prevost
- * @license   http://www.gnu.org/copyleft/lesser.html GNU Lesser General Public License
+ * @license   https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html GNU Lesser General Public License
  */
 
 namespace PHPMailer\Test\PHPMailer;
 
+use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\Test\PreSendTestCase;
 
 /**
@@ -23,7 +24,6 @@ use PHPMailer\Test\PreSendTestCase;
  */
 final class SetWordWrapTest extends PreSendTestCase
 {
-
     /**
      * Test word-wrapping a message.
      *
@@ -57,7 +57,7 @@ final class SetWordWrapTest extends PreSendTestCase
         foreach ($lines as $i => $line) {
             self::assertLessThanOrEqual(
                 $wrapAt,
-                strlen(trim($line)),
+                strlen(trim($line, PHPMailer::TRIM_CHARACTERS)),
                 'Character count for line ' . ($i + 1) . ' does not comply with the expected ' . $wrapAt
                 . ' characters.' . PHP_EOL . 'Line contents: "' . $line . '"'
             );
@@ -69,7 +69,7 @@ final class SetWordWrapTest extends PreSendTestCase
      *
      * @return array
      */
-    public function dataWordWrap()
+    public static function dataWordWrap()
     {
         return [
             'ascii message' => [
